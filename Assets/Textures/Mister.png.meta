@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9f5125c3bea60634e9b1d7fb0632b6ad
+guid: 7d0108d8c6d17784f9eee47e3e8a5dc1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8751672230241364574
-    second: revolver_inv_0
+      213: 2738946873593203732
+    second: Mister_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 128
+    maxTextureSize: 32
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: revolver_inv_0
+      name: Mister_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 7
         y: 0
-        width: 32
-        height: 32
+        width: 19
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a510d59970db8680800000000000000
-      internalID: -8751672230241364574
+      spriteID: 41c80338ba1b20620800000000000000
+      internalID: 2738946873593203732
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      revolver_inv_0: -8751672230241364574
+      Mister_0: 2738946873593203732
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

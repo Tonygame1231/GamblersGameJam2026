@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 348c91d2f4b750a458195fe5aa4702f8
+guid: 280c541b6ad603d4e994d2f9b6788535
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8200246906327157222
-    second: revolver_0
+      213: -4470371985199980533
+    second: SpeedTrinket_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 128
+    maxTextureSize: 32
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: revolver_0
+      name: SpeedTrinket_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 3
+        y: 1
         width: 16
-        height: 16
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6e940225d112dc170800000000000000
-      internalID: 8200246906327157222
+      spriteID: b002c405d5c06f1c0800000000000000
+      internalID: -4470371985199980533
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      revolver_0: 8200246906327157222
+      SpeedTrinket_0: -4470371985199980533
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

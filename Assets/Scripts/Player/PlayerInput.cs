@@ -3,7 +3,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerInput : MonoBehaviour, InputActions.IPlayerActions
 {
+    public Vector2 MousePosition;
     public Vector2 MoveDirection;
+
+    public bool Shoot;
 
     InputActions _input;
 
@@ -47,6 +50,11 @@ public class PlayerInput : MonoBehaviour, InputActions.IPlayerActions
     public void OnLook(InputAction.CallbackContext context)
     {
         
+    }
+
+    public void OnMouse(InputAction.CallbackContext context)
+    {
+        MousePosition = context.ReadValue<Vector2>();
     }
 
     public void OnMove(InputAction.CallbackContext context)

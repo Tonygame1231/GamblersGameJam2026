@@ -2,13 +2,19 @@ using UnityEngine;
 
 public class PlayerHealth : Health
 {
-    [SerializeField] public float iFrameDuration = 1.3f;
     private float iFrameTimer = 0f;
 
     [SerializeField] private HealthUI _healthUI;
+    PlayerController _player;
+    PlayerStats _playerStats;
 
     protected override void Awake()
     {
+        _player = GetComponent<PlayerController>();
+        _playerStats = GetComponent<PlayerStats>();
+
+        maxHealth = _playerStats.MaxHealth;
+
         base.Awake();
 
         _healthUI.RefreshHealth(Mathf.RoundToInt(health), 
@@ -25,6 +31,9 @@ public class PlayerHealth : Health
 
     public override void Damage(float amount)
     {
+        float iFrameDuration = _playerStats.IFrameDuration;
+        knockbackResistance = _playerStats.KnockbackResistance;
+
         if (iFrameTimer > 0f || amount <= 0f) return;
 
         base.Damage(amount);
@@ -38,6 +47,27 @@ public class PlayerHealth : Health
     public override void Heal(float amount)
     {
         base.Heal(amount);
+
+        _healthUI.RefreshHealth(Mathf.RoundToInt(health),
+                                Mathf.RoundToInt(maxHealth));
+    }
+
+    public void ChangeMaxHP(float amount)
+    {
+        maxHealth = Mathf.Clamp(maxHealth + amount, 1, 15);
+        if (amount > 0)
+            Heal(amount);
+
+        _healthUI.RefreshHealth(Mathf.RoundToInt(health),
+                                Mathf.RoundToInt(maxHealth));
+    }
+
+    public void SetMaxHP(float amount)
+    {
+        float prevMaxHealth = maxHealth;
+        maxHealth = Mathf.Clamp(amount, 1, 15);
+        if (prevMaxHealth < maxHealth)
+            Heal(amount - prevMaxHealth);
 
         _healthUI.RefreshHealth(Mathf.RoundToInt(health),
                                 Mathf.RoundToInt(maxHealth));
