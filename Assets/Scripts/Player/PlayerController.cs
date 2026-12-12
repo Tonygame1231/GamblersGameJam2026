@@ -92,13 +92,27 @@ public class PlayerController : MonoBehaviour
 
         Vector2 direction = mousePos - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Quaternion aimRotation = Quaternion.Euler(0f, 0f, angle);
 
-        weaponVisual.transform.position = equippedWeapon.positionOffset + transform.position + (Quaternion.Euler(0f, 0f, angle) * (Vector3)equippedWeapon.relativePositionOffset);
+        weaponVisual.transform.position = equippedWeapon.positionOffset + transform.position + (aimRotation * (Vector3)equippedWeapon.relativePositionOffset);
         weaponVisual.transform.rotation = Quaternion.Euler(0f, 0f, angle + equippedWeapon.rotationOffset.z);
 
-        if (_input.Shoot)
+        weaponVisual.flipY = Mathf.Abs(angle) > 90f;
+
+        if (equippedWeapon.cooldown > 0f)
+            equippedWeapon.cooldown -= Time.deltaTime;
+
+        if (_input.Shoot && equippedWeapon.cooldown <= 0f)
         {
-            // shoot logic 
+            Vector3 spawnPos = weaponVisual.transform.position + (aimRotation * (Vector3)equippedWeapon.projectileSpawnPosition);
+
+            Bullet projectile = Instantiate(equippedWeapon.projectile, spawnPos, aimRotation).GetComponent<Bullet>();
+            projectile.speed = equippedWeapon.projectileSpeed;
+            projectile.damageAmount = equippedWeapon.damageAmount;
+            projectile.knockbackDuration = equippedWeapon.knockbackDuration;
+            projectile.knockbackPower = equippedWeapon.knockbackPower;
+
+            equippedWeapon.cooldown = equippedWeapon.useCooldown;
         }
     }
 

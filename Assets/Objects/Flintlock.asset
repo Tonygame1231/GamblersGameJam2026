@@ -14,9 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   weaponName: Flintlock
   weaponSprite: {fileID: 21300000, guid: e43e0a75aa34c024cb26b51e32e2440c, type: 3}
-  positionOffset: {x: 0, y: 0, z: 0}
+  positionOffset: {x: 0, y: -0.2, z: 0}
+  relativePositionOffset: {x: 0.4, y: 0, z: 0}
   rotationOffset: {x: 0, y: 0, z: 0}
-  damage: 15
-  useCooldown: 2
+  useCooldown: 0.6
   projectile: {fileID: 2259829349666994945, guid: d2a9960c581738942bd5fb1d4c0bff61, type: 3}
+  projectileSpawnPosition: {x: 0.06, y: 0.07, z: 0}
+  damageAmount: 12
+  projectileSpeed: 16
+  knockbackPower: 2
+  knockbackDuration: 0.1
   isMelee: 0

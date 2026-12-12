@@ -29,7 +29,7 @@ public class PlayerInput : MonoBehaviour, InputActions.IPlayerActions
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        
+        Shoot = context.performed;
     }
 
     public void OnCrouch(InputAction.CallbackContext context)

@@ -24,13 +24,10 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Player")
-            return;
-
         if (collision.gameObject.GetComponent<Health>())
         {
             Health health = collision.gameObject.GetComponent<Health>();
-            health.Knockback(transform, knockbackPower, knockbackDuration);
+            health.Knockback(transform.right, knockbackPower, knockbackDuration);
             health.Damage(damageAmount);
         }
 

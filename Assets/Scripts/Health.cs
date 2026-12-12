@@ -46,12 +46,29 @@ public class Health : MonoBehaviour
             StartCoroutine(KnockbackRoutine(origin, knockbackPower / knockbackResistance, knockbackDuration));
     }
 
+    public void Knockback(Vector3 knockbarDir, float knockbackPower, float knockbackDuration)
+    {
+        if (_rb != null)
+            StartCoroutine(KnockbackRoutine(knockbarDir, knockbackPower / knockbackResistance, knockbackDuration));
+    }
+
     private IEnumerator KnockbackRoutine(Transform origin, float knockbackPower, float knockbackDuration)
     {
         canMove = false;
 
         Vector2 direction = (transform.position - origin.position).normalized;
         _rb.linearVelocity = direction * knockbackPower;
+
+        yield return new WaitForSeconds(knockbackDuration);
+
+        canMove = true;
+    }
+
+    private IEnumerator KnockbackRoutine(Vector3 knockbarDir, float knockbackPower, float knockbackDuration)
+    {
+        canMove = false;
+
+        _rb.linearVelocity = knockbarDir * knockbackPower;
 
         yield return new WaitForSeconds(knockbackDuration);
 
