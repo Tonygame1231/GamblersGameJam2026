@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9001337014199140349}
   - component: {fileID: 92195103672367932}
   - component: {fileID: 8162708763590072413}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: FlintlockBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +124,8 @@ MonoBehaviour:
   damageAmount: 18
   knockbackPower: -4
   knockbackDuration: 0.1
+  despawnTimer: 8
+  enemy: 0
 --- !u!1 &6875913418043659288
 GameObject:
   m_ObjectHideFlags: 0
@@ -134,7 +136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1981539724331198243}
   - component: {fileID: 5760883914029661655}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,8 +203,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1804886181
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 41795a107a33184499520a2c8042b8cc, type: 3}

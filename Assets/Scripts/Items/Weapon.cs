@@ -14,13 +14,13 @@ public class Weapon : ScriptableObject
 
     [Header("Weapon")]
     [SerializeField] public float useCooldown;
-    [NonSerialized] public float cooldown = 0;
     [SerializeField] public GameObject projectile;
     [SerializeField] public Vector3 projectileSpawnPosition;
 
     [Header("Projectile")]
     [SerializeField] public float damageAmount;
     [SerializeField] public float projectileSpeed;
+    [SerializeField] public float range;
     [SerializeField] public float knockbackPower;
     [SerializeField] public float knockbackDuration;
 

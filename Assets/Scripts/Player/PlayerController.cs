@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] public Weapon equippedWeapon;
     [SerializeField] public SpriteRenderer weaponVisual;
+    [SerializeField] public int playerProjectileLayer;
 
     [Header("Effects")]
     [SerializeField] private ParticleSystem dustParticle;
@@ -22,6 +23,7 @@ public class PlayerController : MonoBehaviour
     Animator _animator;
 
     private bool _prevCanMove;
+    private float _weaponCooldown;
 
     private void Awake()
     {
@@ -99,20 +101,22 @@ public class PlayerController : MonoBehaviour
 
         weaponVisual.flipY = Mathf.Abs(angle) > 90f;
 
-        if (equippedWeapon.cooldown > 0f)
-            equippedWeapon.cooldown -= Time.deltaTime;
+        if (_weaponCooldown > 0f)
+            _weaponCooldown -= Time.deltaTime;
 
-        if (_input.Shoot && equippedWeapon.cooldown <= 0f)
+        if (_input.Shoot && _weaponCooldown <= 0f)
         {
             Vector3 spawnPos = weaponVisual.transform.position + (aimRotation * (Vector3)equippedWeapon.projectileSpawnPosition);
 
             Bullet projectile = Instantiate(equippedWeapon.projectile, spawnPos, aimRotation).GetComponent<Bullet>();
+            projectile.gameObject.layer = playerProjectileLayer;
             projectile.speed = equippedWeapon.projectileSpeed;
+            projectile.despawnTimer = equippedWeapon.range / equippedWeapon.projectileSpeed;
             projectile.damageAmount = equippedWeapon.damageAmount;
             projectile.knockbackDuration = equippedWeapon.knockbackDuration;
             projectile.knockbackPower = equippedWeapon.knockbackPower;
 
-            equippedWeapon.cooldown = equippedWeapon.useCooldown;
+            _weaponCooldown = equippedWeapon.useCooldown;
         }
     }
 

@@ -12,10 +12,10 @@ TagManager:
   - Water
   - UI
   - 
-  - 
+  - Enemy
   - Player
   - PlayerProjectile
-  - 
+  - EnemyProjectile
   - 
   - 
   - 
@@ -40,6 +40,21 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: LevelFloor
+    uniqueID: 1924709739
+    locked: 0
+  - name: BGEffects
+    uniqueID: 2311471473
+    locked: 0
+  - name: Level
+    uniqueID: 1538490161
+    locked: 0
+  - name: Entities
+    uniqueID: 1804886181
+    locked: 0
+  - name: Effects
+    uniqueID: 2347092977
     locked: 0
   m_RenderingLayers:
   - Default

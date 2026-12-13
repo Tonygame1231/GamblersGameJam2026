@@ -9,6 +9,9 @@ public class Health : MonoBehaviour
     [field: SerializeField] public virtual float regenRate { get; protected set; } = 0;
     [field: SerializeField] public virtual float knockbackResistance { get; protected set; } = 1f;
     // TODO: Make a delay between damage and regen start
+
+    [field: SerializeField] public bool destroyOnDeath = true;
+    [field: SerializeField] public GameObject deathEffect;
     
     public bool canMove = true;
     private DamageVFX _vfx;
@@ -33,11 +36,29 @@ public class Health : MonoBehaviour
 
         if (_vfx != null)
             _vfx.PlayDamageFlash();
+
+        if (health == 0f)
+            Death();
     }
 
     public virtual void Heal(float amount)
     {
         health = Mathf.Clamp(health + amount, 0, maxHealth);
+    }
+
+    public virtual void SetMaxHP(float amount)
+    {
+        float prevMaxHealth = maxHealth;
+        maxHealth = Mathf.Max(amount, 1f);
+        if (prevMaxHealth < maxHealth)
+            Heal(amount - prevMaxHealth);
+    }
+
+    public virtual void Death()
+    {
+        if (deathEffect != null)
+            Instantiate(deathEffect, transform.position, transform.rotation);
+        Destroy(gameObject);
     }
 
     public void Knockback(Transform origin, float knockbackPower, float knockbackDuration)

@@ -52,6 +52,14 @@ public class PlayerHealth : Health
                                 Mathf.RoundToInt(maxHealth));
     }
 
+    public override void Death()
+    {
+        if (deathEffect != null)
+            Instantiate(deathEffect, transform.position, transform.rotation);
+        canMove = false;
+        gameObject.SetActive(false);
+    }
+
     public void ChangeMaxHP(float amount)
     {
         maxHealth = Mathf.Clamp(maxHealth + amount, 1, 15);
@@ -62,7 +70,7 @@ public class PlayerHealth : Health
                                 Mathf.RoundToInt(maxHealth));
     }
 
-    public void SetMaxHP(float amount)
+    public override void SetMaxHP(float amount)
     {
         float prevMaxHealth = maxHealth;
         maxHealth = Mathf.Clamp(amount, 1, 15);

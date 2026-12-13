@@ -2,16 +2,25 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    [SerializeField] public float speed = 15f;
-    [SerializeField] public float damageAmount = 18f;
-    [SerializeField] public float knockbackPower = 2f;
-    [SerializeField] public float knockbackDuration = 0.1f;
+    [SerializeField] public float speed;
+    [SerializeField] public float damageAmount;
+    [SerializeField] public float knockbackPower;
+    [SerializeField] public float knockbackDuration;
+    [SerializeField] public float despawnTimer = 8f;
+    [SerializeField] public bool enemy = false;
 
     private Rigidbody2D _rb;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Update()
+    {
+        despawnTimer -= Time.deltaTime;
+        if (despawnTimer < 0)
+            Destroy(gameObject);
     }
 
     private void FixedUpdate()
