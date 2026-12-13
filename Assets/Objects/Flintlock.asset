@@ -20,7 +20,7 @@ MonoBehaviour:
   useCooldown: 0.5
   projectile: {fileID: 2259829349666994945, guid: d2a9960c581738942bd5fb1d4c0bff61, type: 3}
   projectileSpawnPosition: {x: 0.06, y: 0.07, z: 0}
-  damageAmount: 111
+  damageAmount: 34
   projectileSpeed: 16
   range: 11
   knockbackPower: 2
